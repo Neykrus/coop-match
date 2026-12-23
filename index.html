@@ -97,6 +97,11 @@ dialog[open]{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{tra
 .code button{background:#fff;color:#171213}
 #codeErr{margin:8px 0 0;font-size:14px}#codeErr:empty{display:none}
 @media(hover:hover){.code button:not(:disabled):hover{background:#fff;box-shadow:0 0 0 5px #ffffff30}}
+#pals{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-weight:700}
+#pals li{display:flex;align-items:center;gap:10px}#pals li::before{content:"";width:10px;height:10px;border-radius:9px;background:#6fe09a;flex:none}
+#pals li.no::before{background:none;border:2px solid #ffffff80}#pals small{margin-left:auto;font-size:14px;font-weight:400;color:var(--soft);white-space:nowrap}
+.steam{color:#fff;font-weight:700;font-size:16px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;text-decoration-color:#ffffff80}
+.steam:hover{text-decoration-color:#fff}
 /* desktop */
 @media(min-width:980px){
 body{background:color-mix(in oklab,var(--c) 20%,#0d0b0c)}
@@ -142,14 +147,14 @@ main{grid-template-columns:minmax(0,1fr) 300px}
 <header><h1>Кооп-метч</h1><p id="state" role="status">Подключаюсь…</p><button id="invite" hidden>Позвать друга</button><label for="chips">Какие игры показывать</label><select id="chips"></select><label for="me">Твоё имя</label><input id="me" maxlength="24" autocomplete="off" placeholder="Твоё имя"></header>
 <main>
 <section aria-label="Карточки игр"><div id="stack"></div><p id="count"></p></section>
-<aside><section id="friend"><h2>Друг по коду</h2><div class="mycode"><span id="mycode" aria-label="Твой код"></span><button id="copy" aria-label="Скопировать мой код" title="Скопировать"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button></div><form class="code" id="join"><label for="code">Код друга</label><input id="code" placeholder="Код друга" autocomplete="off" autocapitalize="none" spellcheck="false"><button>Войти</button></form><p id="codeErr" role="alert"></p></section><h2 id="mt">Метчи</h2><div id="matches"></div>
+<aside><section id="friend"><h2>Друг по коду</h2><div class="mycode"><span id="mycode" aria-label="Твой код"></span><button id="copy" aria-label="Скопировать мой код" title="Скопировать"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button></div><form class="code" id="join"><label for="code">Код друга</label><input id="code" placeholder="Код друга" autocomplete="off" autocapitalize="none" spellcheck="false"><button>Войти</button></form><p id="codeErr" role="alert"></p><ul id="pals" role="status"></ul></section><h2 id="mt">Метчи</h2><div id="matches"></div>
 <details id="likesBox"><summary id="lt">Мои лайки</summary><div id="likes"></div><button id="reset">Очистить всё</button></details></aside>
 </main>
 <footer>Цены Steam на 23 декабря</footer>
 <dialog id="dlg" aria-labelledby="dh"><div id="di" class="pic"></div><div><h2 id="dh">Это метч!</h2><p id="dp"></p><a id="da" target="_blank" rel="noopener">Открыть в Steam</a><button id="dc">Свайпать дальше</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="net.js"></script>
-<script src="games.js"></script>
+<script src="net.js?v=1ecca27f"></script>
+<script src="games.js?v=56bdda98"></script>
 <script>
 {
 const $=i=>document.getElementById(i),G=window.GAMES,by=new Map(G.map(g=>[g.id,g]));
@@ -174,7 +179,7 @@ const art=g=>{const i=G.indexOf(g),k=i%24;return `background-image:url(covers/${
 const pic=g=>`<div class="pic" style="${art(g)}"></div>`;
 const wide=matchMedia('(min-width:980px)'),plain=new Set([4412320,4800590,4704690,4126040,4508340,3902430,4252340,765410,1058020,6030,559100,3712080,239070,257750,2400,984110,99910,270450,4128400,215510,638650,619880,3760180,331500,357330,4429430,4241920,4481850,626680,5099290,4401660,714080,4934370,579840,4082750,4243690,597150,4018020,4364930,4775410,512490,5239830,228960,4223300,4252290,63000,366760,4187140,4317790,3901850,569530,4596010,774291,5130480,412050,481870,4190960,4507620,489560,470210,4207270,434510,584370,5257200,5013160,486510,914290,4356780,5569910,3645100,4453290,4974600,4286040,1022780,692130,5538620,4809400,5532770,4240610,4597330,5484400,465840,4071650,5220670,4052500]),big=g=>'https://shared.steamstatic.com/store_item_assets/steam/apps/'+g.id+'/library_hero.jpg';
 const scene=g=>wide.matches?`<div class="bg" style="${art(g)}"></div>${plain.has(g.id)?'':`<img class="hero" src="${big(g)}" alt="" draggable="false" onerror="this.remove()">`}`:'';
-const face=g=>`${scene(g)}${pic(g)}<div class="body"><h2${g.n.length>30?' class="long"':''}>${esc(g.n)}</h2><div class="tags"><span>${genres[g.g]}</span><span class="two">${g.two?'Кооп на двоих':g.vs?'Мультиплеер':'Кооп'}</span></div><p>${esc(g.d)}</p><div class="foot"><div><div class="price">${price(g)}</div>${g.o>g.p?`<small><s>${g.o} грн</s>, скидка ${Math.round(100-g.p/g.o*100)}%</small>`:''}</div><small>${g.r}% из ${g.c.toLocaleString('ru')} отзывов</small></div></div>`;
+const face=g=>`${scene(g)}${pic(g)}<div class="body"><h2${g.n.length>30?' class="long"':''}>${esc(g.n)}</h2><div class="tags"><span>${genres[g.g]}</span><span class="two">${g.two?'Кооп на двоих':g.vs?'Мультиплеер':'Кооп'}</span></div><p>${esc(g.d)}</p><div class="foot"><div><div class="price">${price(g)}</div>${g.o>g.p?`<small><s>${g.o} грн</s>, скидка ${Math.round(100-g.p/g.o*100)}%</small>`:''}</div><small>${g.r}% из ${g.c.toLocaleString('ru')} отзывов</small><a class="steam" href="${url(g)}" target="_blank" rel="noopener" draggable="false">Открыть в Steam</a></div></div>`;
 const row=g=>`<a class="row" href="${url(g)}" target="_blank" rel="noopener">${pic(g)}<span><b>${esc(g.n)}</b><small>${price(g)} · ${genres[g.g]}</small></span></a>`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -202,7 +207,7 @@ function live(el){let x0=null,dx=0,lean=0;const glare=el.querySelector('.glare')
   for(const [b,s] of [[el.querySelector('.arrow.n'),-1],[el.querySelector('.arrow.y'),1]]){
     const on=()=>{if(busy||x0!=null)return;lean=s;el.classList.remove('hint','in');el.classList.add('soft');pose(el,{x:s*16+'px',rx:'0deg',ry:s*12+'deg',rz:s*4+'deg'});mark(el,s);glare.style.opacity=0},off=()=>{lean=0;if(!busy)back()};
     b.onpointerenter=on;b.onpointerleave=off;b.onfocus=()=>b.matches(':focus-visible')&&on();b.onblur=off}
-  el.onpointerdown=e=>{if(busy||e.button||e.target.closest('button'))return;x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId);el.classList.remove('soft','in','hint')};
+  el.onpointerdown=e=>{if(busy||e.button||e.target.closest('button,a'))return;x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId);el.classList.remove('soft','in','hint')};
   el.onpointermove=e=>{if(busy||lean)return;
     if(x0!=null){dx=e.clientX-x0;pose(el,{x:dx+'px',rx:'0deg',ry:Math.max(-20,Math.min(20,dx/9))+'deg',rz:dx/20+'deg'});mark(el,dx/90);return}
     if(e.pointerType!=='mouse'||calm)return;
@@ -219,14 +224,15 @@ function chips(){$('chips').innerHTML=Object.entries(genres).map(([k,n])=>`<opti
 let ref=null,ready=false,writing=false,dirty=false,timer;
 function save(){local();if(!ready)return;dirty=true;clearTimeout(timer);timer=setTimeout(flush,350)}
 async function flush(){if(writing||!dirty)return;writing=true;dirty=false;try{await ref.set({name:me.name||'Игрок',v:{...me.v},era:me.era,at:Date.now()});say()}catch{dirty=true;say('Офлайн');ready=false}writing=false;if(ready&&dirty)flush()}
-function say(t){$('state').textContent=t||(friends.length?'В игре: ты, '+friends.map(f=>f.name).join(', '):'Ждём друга')}
-function offline(){$('state').textContent='Нет связи, обнови страницу'}
+function pals(){$('pals').innerHTML=friends.length?friends.map(f=>`<li>${esc(f.name)} в комнате<small>свайпов: ${f.total}</small></li>`).join(''):'<li class="no">Друг не подключён</li>'}
+function say(t){pals();$('state').textContent=t||(friends.length?'В игре: ты, '+friends.map(f=>f.name).join(', '):'Ждём друга')}
+function offline(){pals();$('state').textContent='Нет связи, обнови страницу'}
 async function online(){let db,user,id;const slow=setTimeout(()=>{if(!ready)offline()},10000);
   try{[db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);id=await user?.id()}catch{}
   if(!db||!id){clearTimeout(slow);return offline()}
   try{ref=db.doc('players/'+id);const s=await ref.get();if(s.exists){const d=s.data(),e=+d.era||0;if(e>me.era){me.v={...d.v};me.era=e}else if(e===me.era)me.v={...d.v,...me.v};if(!me.name&&d.name!=='Игрок')me.name=String(d.name||'')}
     $('me').value=me.name;ready=true;clearTimeout(slow);save();deck();side();
-    db.collection('players').onSnapshot(q=>{friends=q.docs.filter(d=>d.id!==id).map(d=>{const x=d.data(),v=x.v||{};return{name:String(x.name||'Друг').slice(0,24),total:Object.keys(v).length,at:+x.at||0,likes:Object.keys(v).filter(i=>v[i]===1&&by.has(+i)).map(Number)}});if(ready)say();side()},()=>offline())
+    db.collection('players').onSnapshot(q=>{friends=q.docs.filter(d=>d.id!==id).map(d=>{const x=d.data(),v=x.v||{};return{name:x.name&&x.name!=='Игрок'?String(x.name).slice(0,24):'Друг',total:Object.keys(v).length,at:+x.at||0,likes:Object.keys(v).filter(i=>v[i]===1&&by.has(+i)).map(Number)}});if(ready)say();side()},()=>offline())
   }catch{clearTimeout(slow);ready=false;offline()}}
 $('chips').onchange=e=>{filter=e.target.value;deck()};
 $('dc').onclick=()=>$('dlg').close();$('dlg').onclose=()=>side();
