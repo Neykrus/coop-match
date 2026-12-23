@@ -3,6 +3,14 @@
 <title>Кооп-метч</title>
 <meta name="description" content="Свайпайте кооперативные и мультиплеерные игры Steam до 100 грн, пока не совпадёте с друзьями.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23b4552f'/><path d='M7 16h17M17 9l7 7-7 7' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Кооп-метч">
+<meta property="og:description" content="Свайпай игры Steam до 100 грн вместе с друзьями, пока не совпадёте.">
+<meta property="og:url" content="https://neykrus.github.io/coop-match/">
+<meta property="og:image" content="https://neykrus.github.io/coop-match/covers/0.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0b0c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
 <style>
 @property --c{syntax:"<color>";inherits:true;initial-value:#8a4a3a}
@@ -79,8 +87,50 @@ button,.row,dialog a,#me,#chips{transition:background .2s,box-shadow .25s,scale 
 .card.hint{animation:hint 1.5s .5s ease-in-out}@keyframes hint{25%{transform:translateX(-26px) rotate(-5deg)}65%{transform:translateX(26px) rotate(5deg)}}
 dialog[open]{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:scale(.7) rotate(-7deg);opacity:0}}}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
+/* desktop */
+#go{display:none}
+@media(min-width:980px){
+body{background:color-mix(in oklab,var(--c) 20%,#0d0b0c)}
+header,main,footer{max-width:1680px;padding-inline:40px}
+header{padding-block:20px}h1{font-size:28px}#go{display:block}
+main{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:0}
+#stack{max-width:none;perspective:2600px}
+.card{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;height:calc(100svh - 146px);min-height:500px;border-radius:32px;background:color-mix(in oklab,var(--k) 40%,#0d0b0c);transform:translateX(var(--x)) rotateX(calc(var(--rx)*.2)) rotateY(calc(var(--ry)*.28)) rotate(calc(var(--rz)*.4));transform-origin:50% 100%}
+.card.next{transform:translateY(12px) scale(.975)}
+.bg,.hero{position:absolute;inset:0;width:100%;height:100%}
+.bg{inset:-60px;width:auto;height:auto;background-size:400% 600%;filter:blur(38px) brightness(.8)}
+.hero{object-fit:cover;object-position:50% 30%;pointer-events:none}
+.hero~.pic{display:none}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 25%,#0d0b0cb0 62%,#0d0b0cf2)}
+.card>.pic{grid-area:1/1/2/3;place-self:center;width:auto;height:calc(100% - 48px);max-height:290px;border-radius:20px;-webkit-mask:none;mask:none;z-index:1}
+.body{grid-area:2/1;z-index:2;padding:0 32px 40px 40px;gap:14px;max-width:800px}
+.card h2{font-size:clamp(40px,4.6vw,76px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding-bottom:.08em}.card h2.long{font-size:clamp(28px,3vw,48px)}
+.body p{font-size:20px;max-width:34em}
+.foot{margin:0;justify-content:flex-start;align-items:baseline;gap:8px 20px}.foot>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.price{font-size:32px}.foot small{font-size:16px;color:#ffffffd9}
+.tags span{background:#0d0b0c8c}
+.acts{grid-area:2/2;z-index:3;align-self:end;padding:0 40px 40px 0;gap:12px}
+.arrow{min-height:72px;padding:0 32px;font-size:20px}.arrow.n,#undo{background:#0d0b0cb3}
+#undo{width:56px;height:56px}
+.stamp{z-index:3;top:32px;font-size:30px;padding:10px 28px}.stamp.y{left:auto;right:40px;rotate:none}.stamp.n{right:auto;left:40px;rotate:none}
+#count{margin-top:22px}
+aside{background:none;border-radius:0;padding:0;scroll-margin-top:32px}
+aside h2,summary{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;min-height:44px;margin:0 0 16px;display:flex;align-items:center}
+#matches,#likes{display:grid;gap:28px 20px;margin:0}
+#matches{grid-template-columns:repeat(4,minmax(0,1fr))}#matches p{grid-column:1/-1;color:var(--soft)}
+#likes{grid-template-columns:repeat(6,minmax(0,1fr))}
+#likesBox{border:0;margin:48px 0 0;padding:0;position:relative}
+.row{grid-template-columns:minmax(0,1fr);gap:10px;margin:0;padding:0;border-radius:16px;align-content:start}
+.row .pic{border-radius:16px}
+#reset{position:absolute;top:0;right:40px;width:auto}
+footer{padding-block:40px}
+}
+@media(min-width:980px) and (hover:hover){
+.arrow.n:hover,#undo:not(:disabled):hover{background:#0d0b0ce6}
+.row:hover{background:none;translate:0 -2px}.row:hover .pic{transform:scale(1.02)}.row:hover b{transform:none}
+}
 </style></head><body>
-<header><h1>Кооп-метч</h1><p id="state" role="status">Подключаюсь…</p><button id="invite" hidden>Позвать друга</button><label for="chips">Какие игры показывать</label><select id="chips"></select><label for="me">Твоё имя</label><input id="me" maxlength="24" autocomplete="off" placeholder="Твоё имя"></header>
+<header><h1>Кооп-метч</h1><p id="state" role="status">Подключаюсь…</p><button id="go">Метчи</button><button id="invite" hidden>Позвать друга</button><label for="chips">Какие игры показывать</label><select id="chips"></select><label for="me">Твоё имя</label><input id="me" maxlength="24" autocomplete="off" placeholder="Твоё имя"></header>
 <main>
 <section aria-label="Карточки игр"><div id="stack"></div><p id="count"></p></section>
 <aside><h2 id="mt">Метчи</h2><div id="matches"></div>
@@ -113,7 +163,9 @@ function queue(){const left=order.filter(g=>!(g.id in me.v)&&fits(g)),t=theirs()
   let k=Object.keys(me.v).length;while(hot.length||cold.length){out.push(((k++%3===2&&hot.length)||!cold.length)?hot.shift():cold.shift())}return out}
 const art=g=>{const i=G.indexOf(g),k=i%24;return `background-image:url(covers/${i/24|0}.jpg);background-position:${k%4/3*100}% ${(k/4|0)/5*100}%`};
 const pic=g=>`<div class="pic" style="${art(g)}"></div>`;
-const face=g=>`${pic(g)}<div class="body"><h2>${esc(g.n)}</h2><div class="tags"><span>${genres[g.g]}</span><span class="two">${g.two?'Кооп на двоих':g.vs?'Мультиплеер':'Кооп'}</span></div><p>${esc(g.d)}</p><div class="foot"><div><div class="price">${price(g)}</div>${g.o>g.p?`<small><s>${g.o} грн</s>, скидка ${Math.round(100-g.p/g.o*100)}%</small>`:''}</div><small>${g.r}% из ${g.c.toLocaleString('ru')} отзывов</small></div></div>`;
+const wide=matchMedia('(min-width:980px)'),plain=new Set([4412320,4800590,4704690,4126040,4508340,3902430,4252340,765410,1058020,6030,559100,3712080,239070,257750,2400,984110,99910,270450,4128400,215510,638650,619880,3760180,331500,357330,4429430,4241920,4481850,626680,5099290,4401660,714080,4934370,579840,4082750,4243690,597150,4018020,4364930,4775410,512490,5239830,228960,4223300,4252290,63000,366760,4187140,4317790,3901850,569530,4596010,774291,5130480,412050,481870,4190960,4507620,489560,470210,4207270,434510,584370,5257200,5013160,486510,914290,4356780,5569910,3645100,4453290,4974600,4286040,1022780,692130,5538620,4809400,5532770,4240610,4597330,5484400,465840,4071650,5220670,4052500]),big=g=>'https://shared.steamstatic.com/store_item_assets/steam/apps/'+g.id+'/library_hero.jpg';
+const scene=g=>wide.matches?`<div class="bg" style="${art(g)}"></div>${plain.has(g.id)?'':`<img class="hero" src="${big(g)}" alt="" draggable="false" onerror="this.remove()">`}`:'';
+const face=g=>`${scene(g)}${pic(g)}<div class="body"><h2${g.n.length>30?' class="long"':''}>${esc(g.n)}</h2><div class="tags"><span>${genres[g.g]}</span><span class="two">${g.two?'Кооп на двоих':g.vs?'Мультиплеер':'Кооп'}</span></div><p>${esc(g.d)}</p><div class="foot"><div><div class="price">${price(g)}</div>${g.o>g.p?`<small><s>${g.o} грн</s>, скидка ${Math.round(100-g.p/g.o*100)}%</small>`:''}</div><small>${g.r}% из ${g.c.toLocaleString('ru')} отзывов</small></div></div>`;
 const row=g=>`<a class="row" href="${url(g)}" target="_blank" rel="noopener">${pic(g)}<span><b>${esc(g.n)}</b><small>${price(g)} · ${genres[g.g]}</small></span></a>`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -124,7 +176,7 @@ function deck(){const q=queue(),was=document.activeElement?.id,old=top;if(top&&!
   if(!same||!top){$('stack').innerHTML=top?(nxt?`<article class="card next" style="--k:${nxt.k}" aria-hidden="true" inert>${face(nxt)}${acts(false).replace('<button tabindex="-1" aria','<button style="visibility:hidden" aria')}</article>`:'')+`<article class="card top in" id="top" data-id="${top.id}" style="--k:${top.k}">${face(top)}${acts(true)}<div class="glare"></div><span class="stamp y">Хочу</span><span class="stamp n">Мимо</span></article>`:`<article class="card" style="--k:#8a4a3a"><div class="body" style="padding-top:28px"><h2>Карточки кончились</h2><p>${filter==='all'?'Вся колода просмотрена':'Выбери другой жанр'}</p></div>${hist.length?`<div class="acts"><button id="undo" style="width:auto;padding:0 20px">Вернуть прошлую</button></div>`:''}</article>`;
     if(top){live($('top'));$('yes').onclick=()=>vote(true);$('no').onclick=()=>vote(false);document.body.style.setProperty('--c',top.k)}
     if($('undo'))$('undo').onclick=undo;if(/^(yes|no|undo)$/.test(was))$(was)?.focus({preventScroll:true})}
-  $('count').textContent=top?'Осталось: '+q.length:'';for(const g of q.slice(2,5))new Image().src='covers/'+(G.indexOf(g)/24|0)+'.jpg'}
+  $('count').textContent=top?'Осталось: '+q.length:'';for(const g of q.slice(2,5))new Image().src='covers/'+(G.indexOf(g)/24|0)+'.jpg';if(wide.matches&&q[2]&&!plain.has(q[2].id))new Image().src=big(q[2])}
 const pose=(el,p)=>{for(const k in p)el.style.setProperty('--'+k,p[k])};
 const mark=(el,v)=>{el.querySelector('.stamp.y').style.opacity=Math.max(0,v);el.querySelector('.stamp.n').style.opacity=Math.max(0,-v)};
 const rest={x:'0px',rx:'0deg',ry:'0deg',rz:'0deg'};
@@ -151,7 +203,7 @@ function live(el){let x0=null,dx=0,lean=0;const glare=el.querySelector('.glare')
   const end=c=>{if(x0==null)return;x0=null;if(!c&&Math.abs(dx)>90)return vote(dx>0);back()};
   el.onpointerup=()=>end(false);el.onpointercancel=()=>end(true)}
 function side(){const t=theirs(),all=group(),m=mine().filter(i=>all.length&&t.get(i)===all.length),l=mine();
-  $('mt').textContent=m.length?'Метчи: '+m.length:'Метчи';$('matches').innerHTML=m.length?m.map(i=>row(by.get(i))).join(''):'<p style="margin:0">Пока пусто</p>';
+  $('mt').textContent=$('go').textContent=m.length?'Метчи: '+m.length:'Метчи';$('matches').innerHTML=m.length?m.map(i=>row(by.get(i))).join(''):'<p style="margin:0">Пока пусто</p>';
   $('lt').textContent='Мои лайки: '+l.length;$('likes').innerHTML=l.map(i=>row(by.get(i))).join('');
   const n=m.find(i=>!me.seen.includes(i));if(n&&!$('dlg').open){me.seen.push(n);local();const g=by.get(n);$('di').style.cssText=art(g);$('dlg').style.setProperty('--k',g.k);$('dp').textContent=`${all.map(f=>f.name).join(', ')} и ты: ${g.n}, ${price(g).toLowerCase()}`;$('da').href=url(g);$('dlg').showModal()}}
 function chips(){$('chips').innerHTML=Object.entries(genres).map(([k,n])=>`<option value="${k}"${k===filter?' selected':''}>${n}: ${G.filter(g=>{const f=filter;filter=k;const r=fits(g);filter=f;return r}).length}</option>`).join('')}
@@ -173,6 +225,9 @@ $('me').value=me.name;$('me').onchange=e=>{me.name=e.target.value.trim();save()}
 const flash=(b,t)=>{const o=b.dataset.t||=b.textContent;b.textContent=t;clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,2200)};
 let sure=0;$('reset').onclick=e=>{if(Date.now()-sure>2200){sure=Date.now();return flash(e.currentTarget,'Точно очистить?')}sure=0;flash(e.currentTarget,'Очищено');me.v={};me.seen=[];me.era=Date.now();hist=[];top=null;save();deck();side()};
 addEventListener('keydown',e=>{if($('dlg').open||/INPUT|SUMMARY|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')vote(true);else if(e.key==='ArrowLeft')vote(false);else if(e.key==='Backspace')undo()});
+$('go').onclick=()=>document.querySelector('aside').scrollIntoView({behavior:calm?'auto':'smooth'});
+wide.onchange=()=>{$('stack').innerHTML='';deck()};
+if(wide.matches)$('likesBox').open=true;
 chips();deck();side();online();
 }
 </script></body></html>

@@ -36,5 +36,5 @@ const start=(async()=>{
 window.claude={use:async n=>n==='user'?{id:async()=>pid}:n==='db'?start:null};
 
 const b=document.getElementById('invite');b.hidden=false;
-b.onclick=async()=>{const link=location.href.split('#')[0]+'#room-'+room;try{await navigator.clipboard.writeText(link);b.textContent='Ссылка скопирована'}catch{prompt('Ссылка для друга',link)}setTimeout(()=>b.textContent='Позвать друга',2200)};
+b.onclick=async()=>{const link=location.href.split('#')[0]+'#room-'+room;if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Кооп-метч',text:'Свайпай игры со мной',url:link})}catch{}return}try{await navigator.clipboard.writeText(link);b.textContent='Ссылка скопирована'}catch{prompt('Ссылка для друга',link)}setTimeout(()=>b.textContent='Позвать друга',2200)};
 }
