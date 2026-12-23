@@ -87,15 +87,24 @@ button,.row,dialog a,#me,#chips{transition:background .2s,box-shadow .25s,scale 
 .card.hint{animation:hint 1.5s .5s ease-in-out}@keyframes hint{25%{transform:translateX(-26px) rotate(-5deg)}65%{transform:translateX(26px) rotate(5deg)}}
 dialog[open]{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:scale(.7) rotate(-7deg);opacity:0}}}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
+/* friend code */
+#friend{margin-bottom:22px}
+.mycode{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#mycode{flex:1;font-size:24px;font-weight:800;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all;-webkit-user-select:all}
+#mycode.long{font-size:15px;letter-spacing:0}
+.mycode #copy{width:44px;padding:0;display:grid;place-items:center;flex:none}
+.code{margin:0}.code label{position:absolute;clip-path:inset(50%)}.code input{width:100%}
+.code button{background:#fff;color:#171213}
+#codeErr{margin:8px 0 0;font-size:14px}#codeErr:empty{display:none}
+@media(hover:hover){.code button:not(:disabled):hover{background:#fff;box-shadow:0 0 0 5px #ffffff30}}
 /* desktop */
-#go{display:none}
 @media(min-width:980px){
 body{background:color-mix(in oklab,var(--c) 20%,#0d0b0c)}
 header,main,footer{max-width:1680px;padding-inline:40px}
-header{padding-block:20px}h1{font-size:28px}#go{display:block}
-main{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:0}
+header{padding-block:20px}h1{font-size:28px}
+main{--h:max(500px,calc(100svh - 146px));grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding-top:0}
 #stack{max-width:none;perspective:2600px}
-.card{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;height:calc(100svh - 146px);min-height:500px;border-radius:32px;background:color-mix(in oklab,var(--k) 40%,#0d0b0c);transform:translateX(var(--x)) rotateX(calc(var(--rx)*.2)) rotateY(calc(var(--ry)*.28)) rotate(calc(var(--rz)*.4));transform-origin:50% 100%}
+.card{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;height:var(--h);min-height:0;border-radius:32px;background:color-mix(in oklab,var(--k) 40%,#0d0b0c);transform:translateX(var(--x)) rotateX(calc(var(--rx)*.2)) rotateY(calc(var(--ry)*.28)) rotate(calc(var(--rz)*.4));transform-origin:50% 100%}
 .card.next{transform:translateY(12px) scale(.975)}
 .bg,.hero{position:absolute;inset:0;width:100%;height:100%}
 .bg{inset:-60px;width:auto;height:auto;background-size:400% 600%;filter:blur(38px) brightness(.8)}
@@ -103,37 +112,37 @@ main{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:0}
 .hero~.pic{display:none}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 25%,#0d0b0cb0 62%,#0d0b0cf2)}
 .card>.pic{grid-area:1/1/2/3;place-self:center;width:auto;height:calc(100% - 48px);max-height:290px;border-radius:20px;-webkit-mask:none;mask:none;z-index:1}
-.body{grid-area:2/1;z-index:2;padding:0 32px 40px 40px;gap:14px;max-width:800px}
-.card h2{font-size:clamp(40px,4.6vw,76px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding-bottom:.08em}.card h2.long{font-size:clamp(28px,3vw,48px)}
-.body p{font-size:20px;max-width:34em}
+.body{grid-area:2/1;z-index:2;padding:0 24px 36px 36px;gap:14px;max-width:800px}
+.card h2{font-size:clamp(36px,3.8vw,68px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding-bottom:.08em}.card h2.long{font-size:clamp(26px,2.5vw,44px)}
+.body p{font-size:19px;max-width:34em}
 .foot{margin:0;justify-content:flex-start;align-items:baseline;gap:8px 20px}.foot>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
 .price{font-size:32px}.foot small{font-size:16px;color:#ffffffd9}
 .tags span{background:#0d0b0c8c}
-.acts{grid-area:2/2;z-index:3;align-self:end;padding:0 40px 40px 0;gap:12px}
-.arrow{min-height:72px;padding:0 32px;font-size:20px}.arrow.n,#undo{background:#0d0b0cb3}
+.acts{grid-area:2/2;z-index:3;align-self:end;padding:0 36px 36px 0;gap:12px}
+.arrow{min-height:68px;padding:0 28px;font-size:19px}.arrow.n,#undo{background:#0d0b0cb3}
 #undo{width:56px;height:56px}
-.stamp{z-index:3;top:32px;font-size:30px;padding:10px 28px}.stamp.y{left:auto;right:40px;rotate:none}.stamp.n{right:auto;left:40px;rotate:none}
-#count{margin-top:22px}
-aside{background:none;border-radius:0;padding:0;scroll-margin-top:32px}
-aside h2,summary{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;min-height:44px;margin:0 0 16px;display:flex;align-items:center}
-#matches,#likes{display:grid;gap:28px 20px;margin:0}
-#matches{grid-template-columns:repeat(4,minmax(0,1fr))}#matches p{grid-column:1/-1;color:var(--soft)}
-#likes{grid-template-columns:repeat(6,minmax(0,1fr))}
-#likesBox{border:0;margin:48px 0 0;padding:0;position:relative}
-.row{grid-template-columns:minmax(0,1fr);gap:10px;margin:0;padding:0;border-radius:16px;align-content:start}
-.row .pic{border-radius:16px}
-#reset{position:absolute;top:0;right:40px;width:auto}
-footer{padding-block:40px}
+.stamp{z-index:3;top:32px;font-size:30px;padding:10px 28px}.stamp.y{left:auto;right:36px;rotate:none}.stamp.n{right:auto;left:36px;rotate:none}
+#count{margin-top:22px;line-height:20px}
+aside{height:var(--h);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;padding:24px}
+aside h2,summary{font-size:22px;letter-spacing:-.02em;font-weight:800}
+.row{grid-template-columns:104px minmax(0,1fr)}
+footer{margin-top:-20px;padding-block:0 20px;line-height:20px;text-align:right}
+}
+@media(min-width:980px) and (max-width:1279px){
+main{grid-template-columns:minmax(0,1fr) 300px}
+.card{grid-template-rows:minmax(0,1fr) auto auto}
+.body{grid-area:2/1/3/3;padding:0 28px 20px}.body p{font-size:17px}
+.acts{grid-area:3/1/4/3;padding:0 28px 28px}
 }
 @media(min-width:980px) and (hover:hover){
 .arrow.n:hover,#undo:not(:disabled):hover{background:#0d0b0ce6}
-.row:hover{background:none;translate:0 -2px}.row:hover .pic{transform:scale(1.02)}.row:hover b{transform:none}
+.row:hover .pic{transform:scale(1.03)}.row:hover b{transform:none}
 }
 </style></head><body>
-<header><h1>Кооп-метч</h1><p id="state" role="status">Подключаюсь…</p><button id="go">Метчи</button><button id="invite" hidden>Позвать друга</button><label for="chips">Какие игры показывать</label><select id="chips"></select><label for="me">Твоё имя</label><input id="me" maxlength="24" autocomplete="off" placeholder="Твоё имя"></header>
+<header><h1>Кооп-метч</h1><p id="state" role="status">Подключаюсь…</p><button id="invite" hidden>Позвать друга</button><label for="chips">Какие игры показывать</label><select id="chips"></select><label for="me">Твоё имя</label><input id="me" maxlength="24" autocomplete="off" placeholder="Твоё имя"></header>
 <main>
 <section aria-label="Карточки игр"><div id="stack"></div><p id="count"></p></section>
-<aside><h2 id="mt">Метчи</h2><div id="matches"></div>
+<aside><section id="friend"><h2>Друг по коду</h2><div class="mycode"><span id="mycode" aria-label="Твой код"></span><button id="copy" aria-label="Скопировать мой код" title="Скопировать"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button></div><form class="code" id="join"><label for="code">Код друга</label><input id="code" placeholder="Код друга" autocomplete="off" autocapitalize="none" spellcheck="false"><button>Войти</button></form><p id="codeErr" role="alert"></p></section><h2 id="mt">Метчи</h2><div id="matches"></div>
 <details id="likesBox"><summary id="lt">Мои лайки</summary><div id="likes"></div><button id="reset">Очистить всё</button></details></aside>
 </main>
 <footer>Цены Steam на 23 декабря</footer>
@@ -203,7 +212,7 @@ function live(el){let x0=null,dx=0,lean=0;const glare=el.querySelector('.glare')
   const end=c=>{if(x0==null)return;x0=null;if(!c&&Math.abs(dx)>90)return vote(dx>0);back()};
   el.onpointerup=()=>end(false);el.onpointercancel=()=>end(true)}
 function side(){const t=theirs(),all=group(),m=mine().filter(i=>all.length&&t.get(i)===all.length),l=mine();
-  $('mt').textContent=$('go').textContent=m.length?'Метчи: '+m.length:'Метчи';$('matches').innerHTML=m.length?m.map(i=>row(by.get(i))).join(''):'<p style="margin:0">Пока пусто</p>';
+  $('mt').textContent=m.length?'Метчи: '+m.length:'Метчи';$('matches').innerHTML=m.length?m.map(i=>row(by.get(i))).join(''):'<p style="margin:0">Пока пусто</p>';
   $('lt').textContent='Мои лайки: '+l.length;$('likes').innerHTML=l.map(i=>row(by.get(i))).join('');
   const n=m.find(i=>!me.seen.includes(i));if(n&&!$('dlg').open){me.seen.push(n);local();const g=by.get(n);$('di').style.cssText=art(g);$('dlg').style.setProperty('--k',g.k);$('dp').textContent=`${all.map(f=>f.name).join(', ')} и ты: ${g.n}, ${price(g).toLowerCase()}`;$('da').href=url(g);$('dlg').showModal()}}
 function chips(){$('chips').innerHTML=Object.entries(genres).map(([k,n])=>`<option value="${k}"${k===filter?' selected':''}>${n}: ${G.filter(g=>{const f=filter;filter=k;const r=fits(g);filter=f;return r}).length}</option>`).join('')}
@@ -225,7 +234,6 @@ $('me').value=me.name;$('me').onchange=e=>{me.name=e.target.value.trim();save()}
 const flash=(b,t)=>{const o=b.dataset.t||=b.textContent;b.textContent=t;clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,2200)};
 let sure=0;$('reset').onclick=e=>{if(Date.now()-sure>2200){sure=Date.now();return flash(e.currentTarget,'Точно очистить?')}sure=0;flash(e.currentTarget,'Очищено');me.v={};me.seen=[];me.era=Date.now();hist=[];top=null;save();deck();side()};
 addEventListener('keydown',e=>{if($('dlg').open||/INPUT|SUMMARY|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')vote(true);else if(e.key==='ArrowLeft')vote(false);else if(e.key==='Backspace')undo()});
-$('go').onclick=()=>document.querySelector('aside').scrollIntoView({behavior:calm?'auto':'smooth'});
 wide.onchange=()=>{$('stack').innerHTML='';deck()};
 if(wide.matches)$('likesBox').open=true;
 chips();deck();side();online();

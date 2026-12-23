@@ -4,8 +4,8 @@
 const SERVERS=['wss://broker.hivemq.com:8884/mqtt','wss://public:public@public.cloud.shiftr.io','wss://test.mosquitto.org:8081/mqtt'];
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b&31]).join('');
-const fromLink=/^#room-([a-z0-9]{12,40})$/.exec(location.hash)?.[1];
-const room=fromLink||store.get('coop-room')||rnd(20);
+const fromLink=/^#room-([a-z0-9]{8,40})$/.exec(location.hash)?.[1];
+const room=fromLink||store.get('coop-room')||rnd(8);
 store.set('coop-room',room);
 if(!fromLink)history.replaceState(null,'','#room-'+room);
 addEventListener('hashchange',()=>{if(/^#room-/.test(location.hash)&&location.hash!=='#room-'+room)location.reload()});
@@ -34,6 +34,16 @@ const start=(async()=>{
     collection:()=>({onSnapshot:f=>{subs.push(f);tell()}})};
 })().catch(()=>null);
 window.claude={use:async n=>n==='user'?{id:async()=>pid}:n==='db'?start:null};
+
+const el=i=>document.getElementById(i),show=room.length===8?room.slice(0,4)+'-'+room.slice(4):room;
+el('mycode').textContent=show;el('mycode').classList.toggle('long',room.length>8);
+const path=el('copy').querySelector('path'),was=path.getAttribute('d'),draw=d=>path.setAttribute('d',d);
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(show);draw('M5 13l4 4L19 7')}catch{getSelection().selectAllChildren(el('mycode'))}setTimeout(()=>draw(was),2200)};
+el('join').onsubmit=e=>{e.preventDefault();const t=el('code').value.trim().toLowerCase(),c=(/#room-([a-z0-9]+)/.exec(t)?.[1]||t).replace(/[\s-]/g,'');
+  if(!/^([a-z0-9]{8}|[a-z0-9]{12,40})$/.test(c))return el('codeErr').textContent='Проверь код';
+  if(c===room)return el('codeErr').textContent='Это твой код';
+  location.hash='#room-'+c};
+el('code').oninput=()=>el('codeErr').textContent='';
 
 const b=document.getElementById('invite');b.hidden=false;
 b.onclick=async()=>{const link=location.href.split('#')[0]+'#room-'+room;if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Кооп-метч',text:'Свайпай игры со мной',url:link})}catch{}return}try{await navigator.clipboard.writeText(link);b.textContent='Ссылка скопирована'}catch{prompt('Ссылка для друга',link)}setTimeout(()=>b.textContent='Позвать друга',2200)};
