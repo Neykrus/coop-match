@@ -92,8 +92,8 @@ dialog[open]{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{tra
 #roomBox{margin-bottom:20px}#rooms{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 #rooms button,#rooms input{display:block;width:100%;min-height:44px;border-radius:14px;padding:8px 14px;font-weight:700;text-align:left;border:1px solid transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #rooms button{background:none;color:var(--soft)}#rooms input{background:#ffffff24;border-color:var(--edge);font-size:16px}
-#leave{background:none;color:var(--soft);padding:0;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
-@media(hover:hover){#rooms button:hover{background:#ffffff1f;color:#fff}#leave:not(:disabled):hover{background:none;color:#fff}}
+#rooms li{display:flex;gap:6px}#rooms .del{width:auto;min-width:44px;flex:none;padding:0 10px;text-align:center;font-size:22px;font-weight:500;line-height:1}#rooms .del.ask{font-size:14px}
+@media(hover:hover){#rooms button:hover{background:#ffffff1f;color:#fff}}
 /* friend code */
 #friend{margin-bottom:22px}
 .mycode{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -171,14 +171,14 @@ main{grid-template-columns:minmax(0,1fr) 300px}
 <header><h1>Кооп-метч</h1><p id="state" role="status">Подключаюсь…</p><button id="invite" hidden>Позвать друга</button><label for="chips">Какие игры показывать</label><select id="chips"></select><label for="me">Твоё имя</label><input id="me" maxlength="24" autocomplete="off" placeholder="Твоё имя"></header>
 <main>
 <section aria-label="Карточки игр"><div id="stack"></div><p id="count"></p></section>
-<aside><section id="roomBox"><div class="head"><h2>Мои комнаты</h2><button id="newroom">Новая</button></div><ul id="rooms"></ul></section><section id="friend"><h2>Друг по коду</h2><div class="mycode"><span id="mycode" aria-label="Твой код"></span><button id="copy" aria-label="Скопировать мой код" title="Скопировать"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button></div><form class="code" id="join"><label for="code">Код друга</label><input id="code" placeholder="Код друга" autocomplete="off" autocapitalize="none" spellcheck="false"><button>Войти</button></form><p id="codeErr" role="alert"></p><ul id="pals" role="status"></ul><button id="leave">Выйти из комнаты</button></section><div class="head"><h2 id="mt">Метчи</h2><button id="pick" hidden>Во что играем?</button></div><div id="matches"></div><section id="almostBox" hidden><h2>Почти метч</h2><div id="almost"></div></section>
+<aside><section id="roomBox"><div class="head"><h2>Мои комнаты</h2><button id="newroom">Новая</button></div><ul id="rooms"></ul></section><section id="friend"><h2>Друг по коду</h2><div class="mycode"><span id="mycode" aria-label="Твой код"></span><button id="copy" aria-label="Скопировать мой код" title="Скопировать"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button></div><form class="code" id="join"><label for="code">Код друга</label><input id="code" placeholder="Код друга" autocomplete="off" autocapitalize="none" spellcheck="false"><button>Войти</button></form><p id="codeErr" role="alert"></p><ul id="pals" role="status"></ul></section><div class="head"><h2 id="mt">Метчи</h2><button id="pick" hidden>Во что играем?</button></div><div id="matches"></div><section id="almostBox" hidden><h2>Почти метч</h2><div id="almost"></div></section>
 <details id="likesBox"><summary id="lt">Мои лайки</summary><div id="likes"></div><button id="reset">Очистить всё</button></details></aside>
 </main>
 <footer id="foot">Цены Steam на 23 декабря</footer>
 <dialog id="dlg" aria-labelledby="dh"><div id="di" class="pic"></div><div><h2 id="dh">Это метч!</h2><p id="dp"></p><a id="da" target="_blank" rel="noopener">Открыть в Steam</a><button id="dc">Свайпать дальше</button></div></dialog>
 <dialog id="md" aria-labelledby="mh"><section id="stage"></section><section id="thumbs"></section><header><h2 id="mh"></h2><button id="mc">Закрыть</button></header></dialog>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="net.js?v=f2c0e54e"></script>
+<script src="net.js?v=6cd96596"></script>
 <script src="games.js?v=00548706"></script>
 <script>
 {
