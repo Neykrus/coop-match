@@ -7,12 +7,13 @@ const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'abcdefghijkm
 const fromLink=/^#room-([a-z0-9]{8,40})$/.exec(location.hash)?.[1];
 // Список комнат хранится только в этом браузере. Свайпы у каждой комнаты свои.
 const DATA='coop-match-1',rooms=()=>{try{const l=JSON.parse(store.get('coop-rooms'));return Array.isArray(l)?l:[]}catch{return[]}},keep=l=>store.set('coop-rooms',JSON.stringify(l));
-const make=()=>{const l=rooms(),id=rnd(8);let k=1;while(l.some(r=>r.name==='Комната '+k))k++;l.push({id,name:'Комната '+k});keep(l);return id};
+const make=()=>{const l=rooms(),id=rnd(8);let k=1;while(l.some(r=>r.name==='Комната '+k))k++;l.push({id,name:'Комната '+k,mine:true});keep(l);return id};
 const past=store.get('coop-room');
 if(!store.get('coop-rooms')&&past){keep([{id:past,name:'Комната 1'}]);const d=store.get(DATA);if(d&&!store.get(DATA+':'+past))store.set(DATA+':'+past,d)}
 const room=fromLink||past||make();
-if(!rooms().some(r=>r.id===room))keep([...rooms(),{id:room,name:fromLink?'Комната друга':'Комната 1'}]);
+if(!rooms().some(r=>r.id===room))keep([...rooms(),{id:room,name:fromLink?'Комната друга':'Комната 1',mine:!fromLink}]);
 window.ROOM=room;
+const here=rooms().find(r=>r.id===room);window.ROOM_MINE=here?.mine??here?.name!=='Комната друга';
 store.set('coop-room',room);
 if(!fromLink)history.replaceState(null,'','#room-'+room);
 addEventListener('hashchange',()=>{if(/^#room-/.test(location.hash)&&location.hash!=='#room-'+room)location.reload()});
@@ -53,15 +54,18 @@ for(const r of rooms()){const li=document.createElement('li');
   else{const b=document.createElement('button');b.textContent=r.name;b.onclick=()=>go(r.id);li.append(b)}
   list.append(li)}
 el('newroom').onclick=()=>go(make());
+const leave=()=>{quit();const l=rooms().filter(r=>r.id!==room);keep(l);try{localStorage.removeItem(DATA+':'+room)}catch{}window.ROOM_LEFT=true;go(l.length?l[l.length-1].id:make())};
+window.ROOM_KICKED=at=>{if(window.ROOM_LEFT)return;store.set('coop-kick:'+room,at);try{sessionStorage.setItem('coop-note','Тебя удалили из комнаты')}catch{}leave()};
+try{const n=sessionStorage.getItem('coop-note');if(n){sessionStorage.removeItem('coop-note');el('codeErr').textContent=n}}catch{}
 let sure=0;el('leave').onclick=()=>{const b=el('leave');if(Date.now()-sure>2500){sure=Date.now();b.textContent='Точно выйти?';setTimeout(()=>b.textContent='Выйти из комнаты',2500);return}
-  b.disabled=true;quit();const l=rooms().filter(r=>r.id!==room);keep(l);try{localStorage.removeItem(DATA+':'+room)}catch{}window.ROOM_LEFT=true;go(l.length?l[l.length-1].id:make())};
+  b.disabled=true;leave()};
 el('mycode').textContent=show;el('mycode').classList.toggle('long',room.length>8);
 const path=el('copy').querySelector('path'),was=path.getAttribute('d'),draw=d=>path.setAttribute('d',d);
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(show);draw('M5 13l4 4L19 7')}catch{getSelection().selectAllChildren(el('mycode'))}setTimeout(()=>draw(was),2200)};
 el('join').onsubmit=e=>{e.preventDefault();const t=el('code').value.trim().toLowerCase(),c=(/#room-([a-z0-9]+)/.exec(t)?.[1]||t).replace(/[\s-]/g,'');
   if(!/^([a-z0-9]{8}|[a-z0-9]{12,40})$/.test(c))return el('codeErr').textContent='Проверь код';
   if(c===room)return el('codeErr').textContent='Это твой код';
-  const mine=store.get(DATA+':'+room);if(mine&&!store.get(DATA+':'+c)&&![...players.keys()].some(i=>i!==pid))store.set(DATA+':'+c,mine);
+  const mine=store.get(DATA+':'+room);if(mine&&!store.get(DATA+':'+c)&&![...players.keys()].some(i=>i!==pid))try{const{joined,kick,pick,...d}=JSON.parse(mine);store.set(DATA+':'+c,JSON.stringify(d))}catch{}
   go(c)};
 el('code').oninput=()=>el('codeErr').textContent='';
 
