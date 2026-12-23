@@ -30,8 +30,7 @@ const start=(async()=>{
       if((+d.at||0)<=(+players.get(id)?.at||0))return;players.set(id,d);tell()}catch{}});
     return c});
   await new Promise(ok=>{links.forEach(c=>c.once('connect',()=>setTimeout(ok,900)));setTimeout(ok,8000)});
-  if(!links.some(c=>c.connected))return null;
-  return{doc:()=>({get:async()=>snap(pid),set:async d=>{players.set(pid,d);last=await pack(d);if(!links.some(c=>c.connected))throw Error('offline');links.forEach(c=>c.connected&&c.publish(topic+pid,last,{qos:1,retain:true}));tell()}}),
+  return{doc:()=>({get:async()=>snap(pid),set:async d=>{players.set(pid,d);last=await pack(d);links.forEach(c=>c.connected&&c.publish(topic+pid,last,{qos:1,retain:true}));tell()}}),
     collection:()=>({onSnapshot:f=>{subs.push(f);tell()}})};
 })().catch(()=>null);
 window.claude={use:async n=>n==='user'?{id:async()=>pid}:n==='db'?start:null};
